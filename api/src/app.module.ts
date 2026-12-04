@@ -1,23 +1,15 @@
 
 import { Module } from "@nestjs/common";
-import { ConfigModule } from "@nestjs/config";
+import { BorrowRequestsModule } from "./borrow-requests/borrow-requests.module";
+import { BookingsModule } from "./bookings/bookings.module";
 
-import { PrismaService } from "./prisma/prisma.service";
-import { AuthModule } from "./auth/auth.module";
-import { BooksModule } from "./books/books.module";
-import { GenresModule } from "./genres/genres.module";
-import { UsersModule } from "./users/users.module";
+// Keep your existing imports here.
 
 @Module({
   imports: [
-    ConfigModule.forRoot({
-      isGlobal: true
-    }),
-    AuthModule,
-    BooksModule,
-    GenresModule,
-    UsersModule
+    // Keep your existing modules here.
+    BorrowRequestsModule,
+    BookingsModule,
   ],
-  providers: [PrismaService]
 })
 export class AppModule {}
