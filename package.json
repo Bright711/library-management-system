@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@prisma/client": "^7.10.1"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "devDependencies": {
+    "prisma": "^8.0.0-rc.40",
+    "tsx": "^4.23.15"
+  }
+}
