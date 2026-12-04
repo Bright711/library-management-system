@@ -1,13 +1,3 @@
-
-generator client {
-  provider = "prisma-client-js"
-}
-
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
-
 enum Role {
   PATRON
   LIBRARIAN
@@ -34,24 +24,21 @@ model Genre {
 }
 
 model Book {
-  id          Int      @id @default(autoincrement())
-  title       String
-  author      String
-  isbn        String   @unique
-  description String?
+  id            Int      @id @default(autoincrement())
+  title         String
+  author        String
+  isbn          String   @unique
+  totalCopies   Int      @default(1)
   publishedYear Int?
-  available   Boolean  @default(true)
+  description   String?
+  available     Boolean  @default(true)
 
-  genreId     Int
-  genre       Genre    @relation(
-    fields: [genreId],
-    references: [id],
-    onDelete: Restrict
-  )
+  genreId       Int
+  genre         Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
 
-  reviews     Review[]
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  reviews       Review[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   @@index([genreId])
   @@index([title])
@@ -64,20 +51,10 @@ model Review {
   bookId    Int
   userId    Int
 
-  book      Book     @relation(
-    fields: [bookId],
-    references: [id],
-    onDelete: Cascade
-  )
-
-  user      User     @relation(
-    fields: [userId],
-    references: [id],
-    onDelete: Cascade
-  )
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
 
   @@unique([bookId, userId])
-  @@index([userId])
 }
